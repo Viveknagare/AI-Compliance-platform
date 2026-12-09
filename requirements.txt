@@ -1,0 +1,10 @@
+streamlit
+python-dotenv
+langchain
+langchain-openai
+langchain-chroma
+langchain-text-splitters
+chromadb
+pypdf
+python-docx
+argon2-cffi
