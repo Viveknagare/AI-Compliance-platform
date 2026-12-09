@@ -58,6 +58,7 @@ Assessment history is stored locally in `data/metadata.sqlite3`. Long frameworks
 ## Project documents
 
 - `docs/requirements.md` — requirements translated from the coding challenge and project decisions
-- `docs/architecture.md` — proposed components, data flow, tenant boundaries, and data model
+- `docs/architecture.md` — architecture diagram, components, data flow, tenant boundaries, and data model
+- `docs/architecture-diagram.svg` — standalone architecture diagram for the coding challenge submission
 - `docs/implementation-plan.md` — module-by-module delivery sequence and completion criteria
 - `docs/ai-development-log.md` — prompts, implementation decisions, reviewed generated code, issues, and validation notes

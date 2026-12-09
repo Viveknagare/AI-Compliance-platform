@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">AI Compliance Assistant architecture</title>
+<desc id="desc">Architecture diagram showing the Streamlit interface, Python services, local ChromaDB and SQLite storage, and configurable OpenAI or Groq language model providers.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52627a"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#168c86"/></marker>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #17243b; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 15px; fill: #596a81; }
+    .lane { fill: #f5f8fc; stroke: #dce5ef; stroke-width: 1.5; }
+    .lane-label { font-size: 14px; font-weight: 700; letter-spacing: 1.2px; fill: #607087; }
+    .node { fill: #ffffff; stroke: #cbd7e5; stroke-width: 1.5; }
+    .node-teal { fill: #eefaf8; stroke: #8bcfc5; stroke-width: 1.7; }
+    .node-blue { fill: #eef4ff; stroke: #a7bee9; stroke-width: 1.7; }
+    .node-purple { fill: #f5f0ff; stroke: #c4afea; stroke-width: 1.7; }
+    .node-gold { fill: #fff8e9; stroke: #e9c66d; stroke-width: 1.7; }
+    .node-title { font-size: 17px; font-weight: 700; }
+    .node-copy { font-size: 13px; fill: #52627a; }
+    .chip { font-size: 12px; font-weight: 700; fill: #266e69; }
+    .flow { fill: none; stroke: #52627a; stroke-width: 2; marker-end: url(#arrow); }
+    .flow-teal { fill: none; stroke: #168c86; stroke-width: 2.2; marker-end: url(#arrow-teal); }
+    .flow-dashed { fill: none; stroke: #8a73b5; stroke-width: 2; stroke-dasharray: 6 6; marker-end: url(#arrow); }
+    .flow-label { font-size: 11px; fill: #5c6e84; }
+    .footer { font-size: 13px; fill: #596a81; }
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="45" y="52" class="title">AI Compliance &amp; Document Intelligence</text>
+<text x="45" y="80" class="subtitle">Prototype architecture · Streamlit, LangChain, ChromaDB, SQLite, OpenAI (active) with Groq as an option</text>
+
+<rect x="30" y="110" width="440" height="790" rx="18" class="lane"/>
+<rect x="500" y="110" width="520" height="790" rx="18" class="lane"/>
+<rect x="1050" y="110" width="520" height="790" rx="18" class="lane"/>
+<text x="52" y="142" class="lane-label" text-anchor="start">USER &amp; STREAMLIT</text>
+<text x="522" y="142" class="lane-label" text-anchor="start">PYTHON APPLICATION SERVICES</text>
+<text x="1072" y="142" class="lane-label" text-anchor="start">MODEL &amp; DATA SERVICES</text>
+<path d="M 190 265 L 245 265" class="flow"/>
+<path d="M 455 235 L 490 235 L 490 205 L 545 205" class="flow"/>
+<path d="M 455 370 L 545 370" class="flow"/>
+<path d="M 455 500 L 545 500" class="flow"/>
+<path d="M 455 635 L 525 635 L 525 670 L 545 670" class="flow"/>
+<path d="M 455 770 L 490 770 L 490 825 L 545 825" class="flow"/>
+<path d="M 975 365 L 1035 365 L 1035 495 L 1095 495" class="flow-teal"/>
+<path d="M 975 500 L 1095 500" class="flow-teal"/>
+<path d="M 975 675 L 1035 675 L 1035 555 L 1095 555" class="flow-teal"/>
+<path d="M 975 485 L 1058 485 L 1058 275 L 1095 275" class="flow-dashed"/>
+<path d="M 975 645 L 1040 645 L 1040 305 L 1095 305" class="flow-dashed"/>
+<path d="M 975 705 L 1058 705 L 1058 795 L 1095 795" class="flow"/>
+<path d="M 975 825 L 1095 825" class="flow"/>
+<rect x="55" y="220" width="135" height="90" rx="14" class="node-gold"/>
+<text x="73" y="248" class="node-title" text-anchor="start">User</text>
+<text x="73" y="273" class="node-copy" text-anchor="start">Admin or User</text>
+<rect x="245" y="175" width="210" height="100" rx="14" class="node-blue"/>
+<text x="263" y="203" class="node-title" text-anchor="start">Sign in</text>
+<text x="263" y="228" class="node-copy" text-anchor="start">Organization and role-scoped session</text>
+<rect x="245" y="310" width="210" height="100" rx="14" class="node-blue"/>
+<text x="263" y="338" class="node-title" text-anchor="start">Documents</text>
+<text x="263" y="363" class="node-copy" text-anchor="start">Upload PDF or DOCX policy/framework</text>
+<rect x="245" y="440" width="210" height="100" rx="14" class="node-blue"/>
+<text x="263" y="468" class="node-title" text-anchor="start">Ask documents</text>
+<text x="263" y="493" class="node-copy" text-anchor="start">Grounded answers with source excerpts</text>
+<rect x="245" y="575" width="210" height="100" rx="14" class="node-blue"/>
+<text x="263" y="603" class="node-title" text-anchor="start">Assessments</text>
+<text x="263" y="628" class="node-copy" text-anchor="start">Compare a policy with a framework</text>
+<rect x="245" y="735" width="210" height="100" rx="14" class="node-blue"/>
+<text x="263" y="763" class="node-title" text-anchor="start">Dashboard</text>
+<text x="263" y="788" class="node-copy" text-anchor="start">Organization-scoped totals and history</text>
+<rect x="545" y="160" width="430" height="105" rx="14" class="node-purple"/>
+<text x="563" y="188" class="node-title" text-anchor="start">Authentication &amp; authorization</text>
+<text x="563" y="213" class="node-copy" text-anchor="start">Checks signed-in identity, role, organization</text>
+<text x="563" y="232" class="node-copy" text-anchor="start">Derives tenant filters; validates retrieved metadata</text>
+<rect x="545" y="310" width="430" height="115" rx="14" class="node-teal"/>
+<text x="563" y="338" class="node-title" text-anchor="start">Document ingestion</text>
+<text x="563" y="363" class="node-copy" text-anchor="start">Extract PDF/DOCX text and page or section</text>
+<text x="563" y="382" class="node-copy" text-anchor="start">Chunk with source metadata; index in Chroma</text>
+<rect x="545" y="440" width="430" height="120" rx="14" class="node"/>
+<text x="563" y="468" class="node-title" text-anchor="start">Q&amp;A service</text>
+<text x="563" y="493" class="node-copy" text-anchor="start">Retrieve authorized passages from Chroma</text>
+<text x="563" y="512" class="node-copy" text-anchor="start">Send grounded context to the configured model</text>
+<rect x="545" y="590" width="430" height="165" rx="14" class="node"/>
+<text x="563" y="618" class="node-title" text-anchor="start">Compliance assessment</text>
+<text x="563" y="643" class="node-copy" text-anchor="start">Extract framework requirements in batches</text>
+<text x="563" y="662" class="node-copy" text-anchor="start">Retrieve policy evidence; validate findings and citations</text>
+<text x="563" y="681" class="node-copy" text-anchor="start">Save completed assessment to SQLite</text>
+<rect x="545" y="790" width="430" height="80" rx="14" class="node"/>
+<text x="563" y="818" class="node-title" text-anchor="start">Dashboard service</text>
+<text x="563" y="843" class="node-copy" text-anchor="start">Read organization-scoped documents and assessment history</text>
+<rect x="1095" y="165" width="430" height="190" rx="14" class="node-purple"/>
+<text x="1113" y="193" class="node-title" text-anchor="start">Chat model via LangChain ChatOpenAI</text>
+<text x="1113" y="218" class="node-copy" text-anchor="start">OpenAI API · gpt-6-luna (active)</text>
+<text x="1113" y="237" class="node-copy" text-anchor="start">Groq API · optional provider</text>
+<text x="1113" y="256" class="node-copy" text-anchor="start">Credentials and model selected through local .env</text>
+<rect x="1095" y="420" width="430" height="225" rx="14" class="node-teal"/>
+<text x="1113" y="448" class="node-title" text-anchor="start">ChromaDB · local vector store</text>
+<text x="1113" y="473" class="node-copy" text-anchor="start">Policy and framework text chunks</text>
+<text x="1113" y="492" class="node-copy" text-anchor="start">Metadata: organization_id, document_id, page/section</text>
+<text x="1113" y="511" class="node-copy" text-anchor="start">Tenant-filtered search returns evidence excerpts</text>
+<rect x="1095" y="690" width="430" height="95" rx="14" class="node-blue"/>
+<text x="1113" y="718" class="node-title" text-anchor="start">Local embeddings</text>
+<text x="1113" y="743" class="node-copy" text-anchor="start">Chroma MiniLM embedding model</text>
+<text x="1113" y="762" class="node-copy" text-anchor="start">Used for indexing and semantic retrieval</text>
+<rect x="1095" y="810" width="430" height="60" rx="14" class="node-gold"/>
+<text x="1113" y="838" class="node-title" text-anchor="start">SQLite · local history</text>
+<text x="1113" y="863" class="node-copy" text-anchor="start">Completed assessment records</text>
+<text x="466" y="192" class="flow-label" text-anchor="start">login</text>
+<text x="465" y="355" class="flow-label" text-anchor="start">upload</text>
+<text x="465" y="485" class="flow-label" text-anchor="start">question</text>
+<text x="465" y="622" class="flow-label" text-anchor="start">assess</text>
+<text x="465" y="760" class="flow-label" text-anchor="start">metrics</text>
+<text x="982" y="390" class="flow-label" text-anchor="start">index / search</text>
+<text x="986" y="470" class="flow-label" text-anchor="start">retrieve</text>
+<text x="985" y="665" class="flow-label" text-anchor="start">evidence</text>
+<text x="988" y="430" class="flow-label" text-anchor="start">grounded prompt</text>
+<text x="989" y="620" class="flow-label" text-anchor="start">requirements + evidence</text>
+<text x="987" y="730" class="flow-label" text-anchor="start">save</text>
+<text x="986" y="815" class="flow-label" text-anchor="start">read history</text>
+<line x1="55" y1="925" x2="95" y2="925" class="flow"/>
+<text x="105" y="930" class="footer" text-anchor="start">Application or data flow</text>
+<line x1="300" y1="925" x2="340" y2="925" class="flow-dashed"/>
+<text x="350" y="930" class="footer" text-anchor="start">LLM request/response</text>
+<line x1="535" y1="925" x2="575" y2="925" class="flow-teal"/>
+<text x="585" y="930" class="footer" text-anchor="start">Vector indexing and retrieval</text>
+<text x="825" y="930" class="footer" text-anchor="start">Documents, vectors, and assessment history remain local; only model prompts are sent to the selected API.</text>
+</svg>

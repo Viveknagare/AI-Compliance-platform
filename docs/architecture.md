@@ -1,8 +1,14 @@
-# Proposed Architecture
+# Prototype Architecture
 
 ## Overview
 
 The application will use Streamlit as its UI over Python application services. LangChain will connect document processing and retrieval to ChromaDB and the configured OpenAI or Groq chat API. Services should own security and validation rules so they apply regardless of which Streamlit page invokes them.
+
+## Architecture diagram
+
+![AI Compliance Assistant architecture diagram](architecture-diagram.svg)
+
+The SVG is a standalone diagram for the coding challenge submission. The Mermaid flow below remains the editable high-level source.
 
 ```mermaid
 flowchart TD
@@ -13,21 +19,26 @@ flowchart TD
     UI --> ASSESS[Compliance assessment service]
     UI --> DASH[Dashboard queries]
     DOC --> EXTRACT[PDF and DOCX extraction]
-    EXTRACT --> CHUNK[Chunking with source metadata]
-    CHUNK --> EMBED[Embedding model]
-    EMBED --> VDB[(ChromaDB collections or tenant-scoped indexes)]
-    QA --> RETRIEVE[Tenant-scoped retrieval]
+    EXTRACT --> CHUNK[Chunk with page and section metadata]
+    CHUNK --> EMBED[Local MiniLM embeddings]
+    EMBED --> VDB[(ChromaDB local vector store)]
+    QA --> RETRIEVE[Tenant-filtered retrieval]
     ASSESS --> RETRIEVE
     RETRIEVE --> VDB
-    QA --> LLM[LangChain and configured LLM API]
+    QA --> LLM[LangChain ChatOpenAI]
     ASSESS --> LLM
-    AUTH --> META[(Document and assessment metadata)]
-    DOC --> META
-    ASSESS --> META
-    DASH --> META
+    LLM --> PROVIDER[OpenAI active; Groq optional]
+    DOC --> VDB
+    ASSESS --> SQL[(SQLite assessment history)]
+    DASH --> VDB
+    DASH --> SQL
+    AUTH -. organization and role scope .-> DOC
+    AUTH -. organization and role scope .-> QA
+    AUTH -. organization and role scope .-> ASSESS
+    AUTH -. organization and role scope .-> DASH
 ```
 
-This is the planned architecture; details may be refined as modules are implemented and documented.
+The prototype runs its Streamlit app, Chroma store, and SQLite history locally. Only prompt context needed for model responses is sent to the selected LLM API.
 
 ## Main components
 

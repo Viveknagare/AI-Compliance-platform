@@ -27,6 +27,7 @@ Maintain this file during implementation so the development process can be expla
 | 2026-12-09 | Codex | Raise the Groq output budget after GPT-OSS stopped at 2,048 completion tokens | Set an 8,192-token completion budget and low reasoning effort for GPT-OSS; convert LangChain length-limit parse errors into batch retries | Python compilation and diff whitespace check passed; live assessment remains unverified |
 | 2026-12-09 | Codex | Improve long CSCRF assessment feedback and reduce avoidable calls | Added visible stage and batch progress, increased extraction batches to 12,000 characters with adaptive retry, and increased Chroma query groups to 25 | Python compilation and diff whitespace check passed; full assessment timing remains unverified |
 | 2026-12-09 | Codex | Switch LLM provider to OpenAI after Groq quota/output limits blocked the demo | Added provider selection and OpenAI API key/model configuration; defaulted the local demo to `gpt-6-luna` with low reasoning effort | The API key remains only in the ignored local `.env`; no live API call was made |
+| 2026-12-09 | Codex | Create the architecture diagram requested by the challenge requirements | Added a standalone SVG showing UI, tenant-scoped services, local Chroma/SQLite, embeddings, and OpenAI/Groq paths; embedded it in the architecture document and linked it from README | Parsed the SVG as XML; no layout render check was performed |
 
 ## Architecture and implementation decisions
 
